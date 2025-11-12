@@ -1,0 +1,38 @@
+.card {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  margin: 16px;
+  max-width: 300px;
+  font-family: Arial, sans-serif;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1rem;
+  color: #666;
+}
+
+.card:hover {
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+ul {
+  list-style-type: none;
+}
+.card img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover; /* Mantiene il contenuto proporzionato */
+  border-radius: 8px; /* Opzionale: aggiunge angoli arrotondati */
+}
