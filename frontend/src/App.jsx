@@ -1,4 +1,22 @@
-import { useEffect, useState,useMemo } from "react";
+import React, { useEffect, useState, useMemo } from "react";
+
+// TODO: 
+
+function PoliticoCard({ name, image, position, biography }) {
+  console.log("Card");
+  return (
+    <div className="card">
+      <img src={image} alt={name} />
+      <h2>{name}</h2>
+      <h3>{position}</h3>
+      <p>{biography}</p>
+    </div>
+  );
+}
+// TODO: 
+const MemorizzaCard = React.memo(PoliticoCard)
+
+// TODO: 
 
 function App() {
   const [politico, setPolitico] = useState([]);
@@ -18,19 +36,19 @@ function App() {
     fetchData();
   }, []);
 
-
-// funzione filtraggio
-const filteredPolitico = useMemo(()=>{
- return politico.filter((politico) => {
- const Name = politico.name.toLowerCase().includes(ricerca.toLowerCase())
- const Biography = politico.biography.toLowerCase().includes(ricerca.toLowerCase())
- return Name || Biography
-});
-},[politico,ricerca]);
+  // funzione filtraggio
+  const filteredPolitico = useMemo(() => {
+    return politico.filter((politico) => {
+      const Name = politico.name.toLowerCase().includes(ricerca.toLowerCase());
+      const Biography = politico.biography
+        .toLowerCase()
+        .includes(ricerca.toLowerCase());
+      return Name || Biography;
+    });
+  }, [politico, ricerca]);
 
   return (
     <>
-    <div className=""></div>
       <h1>Lista Politici</h1>
       <input
         type="text"
@@ -39,15 +57,8 @@ const filteredPolitico = useMemo(()=>{
         onChange={(e) => setRicerca(e.target.value)}
       ></input>
       <ul>
-        {filteredPolitico.map((politico, i) => (
-          <li key={i}>
-            <div className="card">
-              <img src={politico.image} alt={politico.name} />
-              <h2>{politico.name}</h2>
-              <h3>{politico.position}</h3>
-              <p>{politico.biography}</p>
-            </div>
-          </li>
+        {filteredPolitico.map((politico ) => (
+         <MemorizzaCard key={politico.id} {...politico}/>
         ))}
       </ul>
     </>
