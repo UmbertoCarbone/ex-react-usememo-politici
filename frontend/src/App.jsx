@@ -30,6 +30,7 @@ const filteredPolitico = useMemo(()=>{
 
   return (
     <>
+    <div className=""></div>
       <h1>Lista Politici</h1>
       <input
         type="text"
